@@ -90,6 +90,7 @@ export default function DistributionCenter() {
   const [activeYear, setActiveYear] = useState(null);
   const [excludedStudentPrompt, setExcludedStudentPrompt] = useState(null);
   const [deliveryPrompt, setDeliveryPrompt] = useState(null);
+  const [showDeliveryConfirmation, setShowDeliveryConfirmation] = useState(true);
   
   const inputRef = useRef(null);
   const submitTimeout = useRef(null);
@@ -101,6 +102,8 @@ export default function DistributionCenter() {
     const init = async () => {
       const year = await dbService.getActiveYear();
       setActiveYear(year);
+      const savedConfirmationSetting = await dbService.getSetting('showDeliveryConfirmation');
+      setShowDeliveryConfirmation(savedConfirmationSetting === '' ? true : savedConfirmationSetting === true || savedConfirmationSetting === 'true');
     };
     init();
 
@@ -281,9 +284,13 @@ export default function DistributionCenter() {
         return;
       }
 
-      // If valid, open Delivery Prompt instead of saving directly
-      setDeliveryPrompt(student);
-      isProcessing.current = false;
+      // Respect the setting: either show the confirmation/signature form or approve directly.
+      if (showDeliveryConfirmation) {
+        setDeliveryPrompt(student);
+        isProcessing.current = false;
+      } else {
+        await confirmDelivery(null, '');
+      }
     } catch (err) {
       console.error(err);
       isProcessing.current = false;

@@ -1,0 +1,17 @@
+{
+  "name": "نظام تسليم الكتب",
+  "short_name": "تسليم الكتب",
+  "description": "نظام شامل لتسليم الكتب المدرسية يعمل محلياً بالكامل",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0f172a",
+  "theme_color": "#10b981",
+  "icons": [
+    {
+      "src": "favicon.svg",
+      "sizes": "192x192 512x512",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

@@ -64,25 +64,28 @@ export const dbService = {
       students: await db.students.toArray(),
       booksInventory: await db.booksInventory.toArray(),
       distributions: await db.distributions.toArray(),
-      auditLog: await db.auditLog.toArray()
+      auditLog: await db.auditLog.toArray(),
+      appSettings: await db.appSettings.toArray()
     };
     return JSON.stringify(data);
   },
 
   importDatabase: async (jsonString) => {
     const data = JSON.parse(jsonString);
-    await db.transaction('rw', db.academicYears, db.students, db.booksInventory, db.distributions, db.auditLog, async () => {
+    await db.transaction('rw', db.academicYears, db.students, db.booksInventory, db.distributions, db.auditLog, db.appSettings, async () => {
       await db.academicYears.clear();
       await db.students.clear();
       await db.booksInventory.clear();
       await db.distributions.clear();
       await db.auditLog.clear();
+      await db.appSettings.clear();
 
       if (data.academicYears) await db.academicYears.bulkAdd(data.academicYears);
       if (data.students) await db.students.bulkAdd(data.students);
       if (data.booksInventory) await db.booksInventory.bulkAdd(data.booksInventory);
       if (data.distributions) await db.distributions.bulkAdd(data.distributions);
       if (data.auditLog) await db.auditLog.bulkAdd(data.auditLog);
+      if (data.appSettings) await db.appSettings.bulkAdd(data.appSettings);
     });
   }
 };

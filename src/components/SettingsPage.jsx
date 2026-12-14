@@ -1,12 +1,13 @@
 import React, { useState, useEffect } from 'react';
 import { db, dbService } from '../services/db';
-import { Database, Calendar, Download, Upload, ShieldCheck, Save } from 'lucide-react';
+import { Database, Calendar, Download, Upload, ShieldCheck, Save, MessageSquareCheck } from 'lucide-react';
 
 export default function SettingsPage() {
   const [years, setYears] = useState([]);
   const [activeYear, setActiveYear] = useState(null);
   const [schoolName, setSchoolName] = useState('');
   const [eduDept, setEduDept] = useState('');
+  const [showDeliveryConfirmation, setShowDeliveryConfirmation] = useState(true);
 
   useEffect(() => {
     loadYears();
@@ -16,12 +17,15 @@ export default function SettingsPage() {
   const loadSettings = async () => {
     setSchoolName(await dbService.getSetting('schoolName'));
     setEduDept(await dbService.getSetting('eduDept'));
+    const savedConfirmationSetting = await dbService.getSetting('showDeliveryConfirmation');
+    setShowDeliveryConfirmation(savedConfirmationSetting === '' ? true : savedConfirmationSetting === true || savedConfirmationSetting === 'true');
   };
 
   const saveSettings = async (e) => {
     e.preventDefault();
     await dbService.setSetting('schoolName', schoolName);
     await dbService.setSetting('eduDept', eduDept);
+    await dbService.setSetting('showDeliveryConfirmation', showDeliveryConfirmation);
     alert('تم حفظ إعدادات المدرسة بنجاح!');
   };
 
@@ -174,6 +178,38 @@ export default function SettingsPage() {
               <div className="col-md-2 d-flex align-items-end">
                 <button type="submit" className="btn btn-primary-custom w-100">حفظ البيانات</button>
               </div>
+            </form>
+          </div>
+        </div>
+
+        {/* Delivery Settings */}
+        <div className="col-12 mt-4">
+          <div className="glass-panel p-4 border-success">
+            <h5 className="fw-bold mb-4 text-success d-flex align-items-center"><MessageSquareCheck className="me-2" /> إعدادات التسليم</h5>
+            <form onSubmit={saveSettings}>
+              <div className="d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-3">
+                <div>
+                  <label className="form-label fw-bold text-dark mb-1" htmlFor="showDeliveryConfirmation">
+                    إظهار رسالة تأكيد التسليم للطالب
+                  </label>
+                  <div className="text-muted small">عند تعطيل هذا الخيار سيتم اعتماد التسليم مباشرة بعد مسح الطالب.</div>
+                </div>
+                <div className="form-check form-switch mb-0">
+                  <input
+                    id="showDeliveryConfirmation"
+                    className="form-check-input"
+                    type="checkbox"
+                    role="switch"
+                    checked={showDeliveryConfirmation}
+                    onChange={(e) => setShowDeliveryConfirmation(e.target.checked)}
+                    style={{ width: '3rem', height: '1.5rem', cursor: 'pointer' }}
+                  />
+                  <label className="form-check-label ms-2" htmlFor="showDeliveryConfirmation">
+                    {showDeliveryConfirmation ? 'مفعّلة' : 'معطّلة'}
+                  </label>
+                </div>
+              </div>
+              <button type="submit" className="btn btn-success mt-4">حفظ إعدادات التسليم</button>
             </form>
           </div>
         </div>

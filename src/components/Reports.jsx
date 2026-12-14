@@ -251,7 +251,7 @@ export default function Reports() {
                         {item.signature ? (
                           <img src={item.signature} alt="توقيع" style={{ height: '35px', objectFit: 'contain' }} />
                         ) : (
-                          ''
+                          <span className="delivery-stamp" aria-label="تم التسليم">تم التسليم</span>
                         )}
                       </td>
                     </tr>
@@ -295,6 +295,23 @@ export default function Reports() {
           padding: 15mm;
           color: black;
           border-radius: 8px;
+        }
+
+        .delivery-stamp {
+          display: inline-flex;
+          align-items: center;
+          justify-content: center;
+          min-width: 82px;
+          height: 34px;
+          padding: 0 9px;
+          border: 2px solid #198754;
+          border-radius: 999px;
+          color: #198754;
+          font-size: 11px;
+          font-weight: 800;
+          letter-spacing: .2px;
+          transform: rotate(-5deg);
+          white-space: nowrap;
         }
 
         @media print {

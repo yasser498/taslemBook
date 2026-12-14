@@ -232,12 +232,12 @@ export default function DistributionCenter() {
     }
   };
 
-  const showNotification = (type, title, message, icon) => {
+  const showNotification = (type, title, message, icon, duration = 3000) => {
     const newAction = { id: Date.now(), type, title, message, icon };
     setLastAction(newAction);
     setTimeout(() => {
       setLastAction(prev => (prev?.id === newAction.id ? null : prev));
-    }, 3000);
+    }, duration);
     isProcessing.current = false;
     setTimeout(() => inputRef.current?.focus(), 50);
   };
@@ -320,7 +320,7 @@ export default function DistributionCenter() {
       });
 
       playSound('success');
-      showNotification('success', 'تم التسليم بنجاح', `${student.name} - ${student.grade}`, <UserCheck size={40} />);
+      showNotification('success', 'تم التسليم بنجاح', `${student.name} - ${student.grade}`, <UserCheck size={40} />, 2000);
     } catch (err) {
       console.error(err);
       isProcessing.current = false;

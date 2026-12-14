@@ -248,7 +248,9 @@ export default function Reports() {
                       </td>
                       
                       <td className="text-center px-2" style={{ fontSize: '11px' }}>
-                        {item.signature ? (
+                        {item.status !== 'مستلم' ? (
+                          <span className="not-received-label">لم يستلم</span>
+                        ) : item.signature ? (
                           <img src={item.signature} alt="توقيع" style={{ height: '35px', objectFit: 'contain' }} />
                         ) : (
                           <span className="delivery-stamp" aria-label="تم التسليم">تم التسليم</span>
@@ -312,6 +314,12 @@ export default function Reports() {
           letter-spacing: .2px;
           transform: rotate(-5deg);
           white-space: nowrap;
+        }
+
+        .not-received-label {
+          color: #dc3545;
+          font-weight: 800;
+          font-size: 12px;
         }
 
         @media print {

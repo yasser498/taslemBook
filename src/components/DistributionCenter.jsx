@@ -179,11 +179,13 @@ export default function DistributionCenter() {
   }, []);
 
   const handleInputChange = (e) => {
+    // Debounce both names and barcodes so the user can finish typing before
+    // the search starts, without requiring Enter or the submit button.
     const val = e.target.value;
     setBarcode(val);
     if (submitTimeout.current) clearTimeout(submitTimeout.current);
     if (val.trim().length >= 4) {
-      submitTimeout.current = setTimeout(() => triggerSubmit(val), 200);
+      submitTimeout.current = setTimeout(() => triggerSubmit(val), 900);
     }
   };
 

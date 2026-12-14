@@ -102,7 +102,12 @@ export default function Dashboard() {
           <div>{schoolInfo.dept || 'إدارة التعليم ................'}</div>
           <div>{schoolInfo.name || 'المدرسة: ................'}</div>
         </div>
-        <div className="dashboard-report-title">
+        <div className="dashboard-report-title d-flex flex-column align-items-center">
+          <img
+            src="https://upload.wikimedia.org/wikipedia/ar/1/17/Saudi_Ministry_of_Education_Logo_2025.png"
+            alt="شعار وزارة التعليم"
+            className="dashboard-education-logo"
+          />
           <div className="fw-bold">تقرير لوحة القيادة</div>
           <div>ملخص حالة تسليم الكتب</div>
         </div>
@@ -265,12 +270,14 @@ export default function Dashboard() {
       <style>{`
         .dashboard-print-header { border-bottom: 2px solid #111827; padding-bottom: 12px; margin-bottom: 14px; font-size: 11px; line-height: 1.6; }
         .dashboard-report-title { font-size: 16px; padding-top: 8px; }
+        .dashboard-education-logo { width: 70px; height: 48px; object-fit: contain; margin-bottom: 2px; }
         @media print {
           @page { size: A4 portrait; margin: 10mm; }
           body * { visibility: hidden; }
           .dashboard-print-page, .dashboard-print-page * { visibility: visible; }
           .dashboard-print-page { position: absolute; inset: 0; width: 100%; padding: 0 4mm; color: #111827; background: #fff; font-size: 10px; }
           .dashboard-print-page .dashboard-print-header { display: flex !important; }
+          .dashboard-education-logo { width: 58px; height: 38px; }
           .dashboard-print-page > .d-flex.justify-content-between.align-items-center { margin-bottom: 10px !important; }
           .dashboard-print-page > .d-flex.justify-content-between.align-items-center h2 { font-size: 17px; margin: 0 !important; }
           .dashboard-print-page > .d-flex.justify-content-between.align-items-center p { font-size: 10px; }

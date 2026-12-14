@@ -289,7 +289,7 @@ export default function DistributionCenter() {
         setDeliveryPrompt(student);
         isProcessing.current = false;
       } else {
-        await confirmDelivery(null, '');
+        await confirmDelivery(null, '', student);
       }
     } catch (err) {
       console.error(err);
@@ -298,8 +298,12 @@ export default function DistributionCenter() {
     }
   };
 
-  const confirmDelivery = async (signatureData, missingBooksText) => {
-    const student = deliveryPrompt;
+  const confirmDelivery = async (signatureData, missingBooksText, studentOverride = null) => {
+    const student = studentOverride || deliveryPrompt;
+    if (!student) {
+      isProcessing.current = false;
+      return;
+    }
     setDeliveryPrompt(null);
     isProcessing.current = true;
     try {
